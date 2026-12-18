@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-mist text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(47, 224, 194, 0.3);
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2fe0c2;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply btn bg-deep text-ice hover:bg-abyss active:scale-[0.98];
+  }
+
+  .btn-aqua {
+    @apply btn bg-aqua text-deep shadow-[0_10px_30px_-12px_rgba(47,224,194,0.8)] hover:bg-aqua-soft active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply btn border border-ink/15 bg-white/70 text-ink hover:border-ink/30 hover:bg-white;
+  }
+
+  .btn-ghost {
+    @apply btn text-steel hover:bg-ink/5 hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn border border-coral/40 bg-coral/10 text-[#C9463A] hover:bg-coral/20;
+  }
+
+  .btn-dark {
+    @apply btn border border-edge bg-panel/80 text-ice/75 hover:border-aqua/30 hover:bg-panel hover:text-ice active:scale-[0.98];
+  }
+
+  .btn-dark-primary {
+    @apply btn bg-aqua text-deep shadow-[0_10px_30px_-12px_rgba(47,224,194,0.8)] hover:bg-aqua-soft active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink/[0.08] bg-white shadow-[0_1px_2px_rgba(10,36,50,0.04)];
+  }
+
+  .label {
+    @apply mb-2 block text-[13px] font-medium tracking-wide text-steel;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-[15px] text-ink placeholder:text-steel/60 focus:border-aqua-dim focus:outline-none focus:ring-2 focus:ring-aqua/25;
+  }
+
+  .textarea {
+    @apply input resize-y leading-relaxed;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-white/60 px-3 py-1 text-xs text-steel;
+  }
+
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(10, 36, 50, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 36, 50, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, black 30%, transparent 78%);
+  }
+
+  .hairline {
+    @apply border-t border-ink/[0.08];
+  }
+
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* 深色实验页滚动条 */
+.session-scope {
+  scrollbar-width: thin;
+  scrollbar-color: #174255 transparent;
+}
+.session-scope::-webkit-scrollbar {
+  width: 8px;
+}
+.session-scope::-webkit-scrollbar-thumb {
+  background: #174255;
+  border-radius: 8px;
+}
+
+/* 计时环旋转动画 */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 打印实验记录 */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    background: #fff !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}
